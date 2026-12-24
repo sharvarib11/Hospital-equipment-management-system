@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Form · Equipment Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1 id="pageTitle">Add Equipment</h1>
+                <p class="subtitle">Fields marked <span class="req">*</span> are required.</p>
+            </div>
+        </div>
+
+        <form id="equipmentForm" novalidate>
+            <fieldset>
+                <legend>Basic information</legend>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="equipment_name">Equipment name <span class="req">*</span></label>
+                        <input id="equipment_name" name="equipment_name" maxlength="150" required placeholder="e.g. Ventilator">
+                    </div>
+                    <div class="field">
+                        <label for="asset_id">Asset ID</label>
+                        <input id="asset_id" name="asset_id" maxlength="50" placeholder="e.g. RAD-0042">
+                        <div class="hint">Must be unique</div>
+                    </div>
+                    <div class="field">
+                        <label for="department">Department <span class="req">*</span></label>
+                        <select id="department" name="department" required></select>
+                    </div>
+                    <div class="field">
+                        <label for="location">Location</label>
+                        <input id="location" name="location" maxlength="150" placeholder="e.g. ICU, 2nd floor">
+                    </div>
+                    <div class="field">
+                        <label for="asset_type">Asset type</label>
+                        <input id="asset_type" name="asset_type" maxlength="150" placeholder="e.g. Diagnostic">
+                    </div>
+                    <div class="field">
+                        <label for="asset_make">Make</label>
+                        <input id="asset_make" name="asset_make" maxlength="150">
+                    </div>
+                    <div class="field">
+                        <label for="asset_model">Model</label>
+                        <input id="asset_model" name="asset_model" maxlength="150">
+                    </div>
+                    <div class="field">
+                        <label for="asset_serial_no">Serial no</label>
+                        <input id="asset_serial_no" name="asset_serial_no" maxlength="150">
+                        <div class="hint">Must be unique</div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Status &amp; condition</legend>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="status">Status <span class="req">*</span></label>
+                        <select id="status" name="status" required></select>
+                    </div>
+                    <div class="field">
+                        <label for="asset_condition">Condition</label>
+                        <select id="asset_condition" name="asset_condition"></select>
+                    </div>
+                    <div class="field full">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" maxlength="2000" placeholder="Anything useful: accessories, known issues, contact person…"></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Purchase &amp; warranty</legend>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="vendor">Vendor</label>
+                        <input id="vendor" name="vendor" maxlength="150">
+                    </div>
+                    <div class="field">
+                        <label for="purchase_cost">Purchase cost (₹)</label>
+                        <input id="purchase_cost" name="purchase_cost" type="number" min="0" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="purchase_year">Purchase year</label>
+                        <input id="purchase_year" name="purchase_year" type="number" min="1950" step="1">
+                    </div>
+                    <div class="field">
+                        <label for="warranty_expiry_date">Warranty expiry date</label>
+                        <input id="warranty_expiry_date" name="warranty_expiry_date" type="date">
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Annual Maintenance Contract (AMC)</legend>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="under_amc">Under AMC?</label>
+                        <select id="under_amc" name="under_amc">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid" id="amcFields">
+                    <div class="field">
+                        <label for="oem_authorized_amc">OEM authorised AMC?</label>
+                        <select id="oem_authorized_amc" name="oem_authorized_amc">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="amc_vendor">AMC vendor</label>
+                        <input id="amc_vendor" name="amc_vendor" maxlength="150">
+                    </div>
+                    <div class="field">
+                        <label for="amc_start_date">AMC start date</label>
+                        <input id="amc_start_date" name="amc_start_date" type="date">
+                    </div>
+                    <div class="field">
+                        <label for="amc_end_date">AMC end date</label>
+                        <input id="amc_end_date" name="amc_end_date" type="date">
+                    </div>
+                    <div class="field">
+                        <label for="amc_cost">AMC cost (₹)</label>
+                        <input id="amc_cost" name="amc_cost" type="number" min="0" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="amc_due_date">AMC due date</label>
+                        <input id="amc_due_date" name="amc_due_date" type="date">
+                    </div>
+                    <div class="field">
+                        <label for="amc_estimated_value">AMC estimated value (₹)</label>
+                        <input id="amc_estimated_value" name="amc_estimated_value" type="number" min="0" step="0.01">
+                    </div>
+                </div>
+            </fieldset>
+
+            <div id="formError" class="alert alert-danger" hidden></div>
+
+            <div class="form-actions">
+                <a class="btn btn-secondary" id="cancelLink" href="/equipment.html">Cancel</a>
+                <button type="submit" class="btn" id="submitBtn">Add Equipment</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="common.js"></script>
+    <script src="form.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakdowns · Equipment Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Breakdowns</h1>
+                <p class="subtitle">Report a faulty machine and track the repair.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Report a problem</h2>
+            <form id="reportForm">
+                <div class="form-grid">
+                    <div class="field"><label>Machine</label><select name="equipment_id" required></select></div>
+                    <div class="field"><label>Priority</label><select name="priority"><option>Low</option><option selected>Medium</option><option>Urgent</option></select></div>
+                    <div class="field full"><label>Problem</label><textarea name="problem" rows="3" maxlength="500" required></textarea></div>
+                </div>
+                <div class="form-actions"><button type="submit" class="btn">Report breakdown</button></div>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Machine</th><th>Problem</th><th>Priority</th><th>Reported</th><th>Status</th></tr></thead>
+                    <tbody id="reportsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="common.js"></script>
+    <script src="breakdowns.js"></script>
+</body>
+</html>

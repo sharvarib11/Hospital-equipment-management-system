@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up · Equipment Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="brand">
+                <span class="brand-mark">+</span>
+                <span class="brand-text">Equipment<small>Hospital asset manager</small></span>
+            </div>
+            <h1>Create account</h1>
+            <form id="signupForm" novalidate>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" autocomplete="username" required autofocus>
+                    <div class="hint">3–30 characters: letters, numbers, _ or .</div>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" autocomplete="new-password" required>
+                    <div class="hint">At least 6 characters</div>
+                </div>
+                <div class="field">
+                    <label for="confirm">Confirm password</label>
+                    <input id="confirm" type="password" name="confirm" autocomplete="new-password" required>
+                </div>
+                <button type="submit" class="btn">Sign up</button>
+                <p id="message" class="message" role="alert"></p>
+            </form>
+            <p class="switch">Already have an account? <a href="/login.html">Log in</a></p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('signupForm');
+        const message = document.getElementById('message');
+        const show = (text, ok) => {
+            message.className = 'message ' + (ok ? 'success' : 'error');
+            message.textContent = text;
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = form.username.value.trim();
+            const password = form.password.value;
+
+            if (!/^[A-Za-z0-9_.]{3,30}$/.test(username)) return show('Username must be 3–30 characters (letters, numbers, _ or .).');
+            if (password.length < 6) return show('Password must be at least 6 characters.');
+            if (password !== form.confirm.value) return show('Passwords do not match.');
+
+            const button = form.querySelector('button');
+            button.disabled = true;
+            try {
+                const res = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    show(data.message + ' Redirecting to login…', true);
+                    form.reset();
+                    setTimeout(() => { window.location.href = '/login.html'; }, 2500);
+                    return;
+                }
+                show(data.error || 'Sign up failed.');
+            } catch {
+                show('Server error. Try again later.');
+            }
+            button.disabled = false;
+        });
+    </script>
+</body>
+</html>

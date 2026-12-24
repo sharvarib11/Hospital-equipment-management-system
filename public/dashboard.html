@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard · Equipment Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p class="subtitle" id="greeting"></p>
+            </div>
+            <div class="header-actions" id="headerActions"></div>
+        </div>
+
+        <section class="stats" id="stats"></section>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Needs attention</h2>
+                <span class="muted" style="font-size:13px">Warranty &amp; AMC in next 30 days · service in next 14 days</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Due</th><th>Alert</th><th>Asset ID</th><th>Equipment</th><th>Department</th></tr>
+                    </thead>
+                    <tbody id="alertsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>Equipment by department</h2>
+                <div id="deptBars"></div>
+            </div>
+            <div class="card">
+                <h2>Status</h2>
+                <div id="statusBars"></div>
+                <h2 style="margin-top:24px">Recent activity</h2>
+                <ul class="timeline" id="activity"></ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="common.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

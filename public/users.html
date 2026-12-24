@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users · Equipment Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Users</h1>
+                <p class="subtitle">Choose what each person is allowed to do.</p>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>Viewer</strong> can only look at equipment ·
+            <strong>Staff</strong> can add/edit equipment and log services ·
+            <strong>Admin</strong> can also delete records and manage users.
+            New sign-ups start as viewers.
+        </div>
+
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>#</th><th>Username</th><th>Role</th><th>Joined</th></tr>
+                    </thead>
+                    <tbody id="usersBody"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="common.js"></script>
+    <script src="users.js"></script>
+</body>
+</html>

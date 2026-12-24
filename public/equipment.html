@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment · Equipment Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Equipment</h1>
+                <p class="subtitle" id="countText">Loading…</p>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="btn btn-secondary" id="exportBtn">Export CSV</button>
+                <a class="btn" href="/form.html" id="addLink" hidden>+ Add Equipment</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="filters">
+                <input type="search" id="searchInput" placeholder="Search name, asset ID, serial no…">
+                <select id="departmentFilter"></select>
+                <select id="statusFilter"></select>
+                <select id="alertFilter">
+                    <option value="">All alerts</option>
+                    <option value="warranty">Warranty expiring (30 days)</option>
+                    <option value="warranty-expired">Warranty expired</option>
+                    <option value="amc">AMC expired / ending (30 days)</option>
+                    <option value="service">Service due (14 days)</option>
+                    <option value="no-amc">Not under AMC</option>
+                </select>
+                <input type="number" id="fromYear" placeholder="From year" min="1950" max="2100">
+                <input type="number" id="toYear" placeholder="To year" min="1950" max="2100">
+                <button type="button" class="btn btn-secondary" id="resetFilterBtn">Reset</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th data-sort="asset_id">Asset ID</th>
+                            <th data-sort="equipment_name">Equipment</th>
+                            <th data-sort="department">Department</th>
+                            <th data-sort="status">Status</th>
+                            <th data-sort="purchase_year">Year</th>
+                            <th data-sort="vendor">Vendor</th>
+                            <th data-sort="warranty_expiry_date">Warranty</th>
+                            <th data-sort="next_service_due">Next service</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="equipmentBody">
+                        <tr><td colspan="10" class="empty">Loading…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <span class="muted" id="pageInfo"></span>
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="common.js"></script>
+    <script src="equipment.js"></script>
+</body>
+</html>
